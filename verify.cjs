@@ -75,10 +75,47 @@ for(const kind of ['pandatanuki','sealpenguin','corgibee','axolotldeer'])check('
 const cityHtml=fs.readFileSync(__dirname+'/apps-script/City.html','utf8');
 const routesSource=cityHtml.slice(cityHtml.indexOf('const CityRoutes='),cityHtml.indexOf('const City=(()=>{'));
 const nav=vm.runInNewContext(routesSource+';CityRoutes;');
+const rentReport=vm.runInNewContext(routesSource+';CityRent;');
+check('city rent reports distinguish missing, partial, checkbox and fully paid states',()=>{
+  const base={name:'測試島',count:1,paidCount:1,expected:100,actual:100,remaining:0,reviewCount:0};
+  for(const [patch,state] of [[{},'paid'],[{hasRecords:false},'empty'],[{expectedMissing:1},'review'],[{actual:null},'review'],[{actual:0,remaining:100,paidCount:0},'unpaid'],[{actual:40,remaining:60,paidCount:0},'partial'],[{actual:40,remaining:60},'review'],[{paidCount:0},'confirm'],[{actual:110},'paid-review']]){
+    const input={...base,...patch},before=JSON.stringify(input);
+    assert.equal(rentReport.describe(input,'2026-11','測試島').state,state);assert.equal(JSON.stringify(input),before);
+  }
+});
+check('city rent reporting does not offset one record shortage against another overpayment',()=>{
+  const f=fixture();f.values.push([...f.values[1]]);f.formulas.push([...f.formulas[1]]);
+  f.values[1][f.h.indexOf('實收金額')]=200;f.values[1][f.h.indexOf('是否已收')]=true;
+  const p=f.ctx.getCitySnapshot('2026-10').properties[0];
+  assert.equal(p.actual,p.expected);assert.ok(p.remaining>0);
+  assert.equal(rentReport.describe(p,'2026-10',p.name).state,'partial');assert.equal(f.writes.length,0);
+});
+check('city couple rent dialogue uses only the selected property due dates without mutating snapshot',()=>{
+  const chatApi=vm.runInNewContext(routesSource+';CityChat;');
+  const p={name:'測試島',count:1,paidCount:1,expected:100,actual:100,remaining:0};
+  const snapshot={month:'2026-11',records:[{property:'測試島',type:'租金',due:'2026-11-05'},{property:'別座島',type:'車位',due:'2026-11-20'}]};
+  const before=JSON.stringify(snapshot),chat=chatApi.rent(snapshot,p,'測試島',1);
+  assert.equal(chat.kind,'rent');assert.equal(chat.lines.length,2);assert.equal(chat.lines[1].speaker,'房東太太');
+  assert.ok(chat.lines[1].text.includes('2026-11-05'));assert.ok(!chat.lines[1].text.includes('2026-11-20'));assert.equal(JSON.stringify(snapshot),before);
+});
 check('neighbor bridges form a connected network including direct property links',()=>{for(const count of [1,2,8,19]){const nodes=nav.layout(count),links=nav.connect(nodes);assert.equal(nodes.length,count);assert.ok(links.length>=count-1);for(let id=0;id<count;id++)assert.ok(nav.path(nodes,links,0,id).length);nodes.forEach((a,i)=>nodes.slice(i+1).forEach(b=>assert.ok(nav.separated(a,b))));if(count>2)assert.ok(links.some(e=>e.a!==0&&e.b!==0));links.forEach(e=>assert.ok(e.length<=10))}});
 check('routes stay on islands or above connecting bridges with no gaps',()=>{const nodes=nav.layout(19),links=nav.connect(nodes);for(let end=0;end<19;end++){let last=nav.point(nodes[0],.45);const route=nav.route(nodes,links,0,.45,end);route.forEach(point=>{assert.ok(Math.hypot(point.x-last.x,point.y-last.y,point.z-last.z)<.4);assert.ok(point.y>=.53-1e-9);if(point.node!==null)assert.ok(Math.abs(Math.hypot(point.x-nodes[point.node].x,point.z-nodes[point.node].z)-nav.radius)<1e-7);last=point});assert.equal(last.node,end)}});
 check('patrol motion reaches destination continuously at the same speed',()=>{const nodes=nav.layout(19),links=nav.connect(nodes),pos=nav.point(nodes[0],.45),queue=nav.route(nodes,links,0,.45,18);let ticks=0;while(queue.length&&ticks++<20000){const before={...pos};nav.advance(pos,queue,2/30);assert.ok(Math.hypot(pos.x-before.x,pos.y-before.y,pos.z-before.z)<=2/30+1e-7)}assert.equal(queue.length,0);assert.equal(pos.node,18);assert.ok(ticks<20000)});
-check('a reroute waits for a safe island endpoint when already crossing water',()=>{const nodes=nav.layout(19),links=nav.connect(nodes),queue=nav.route(nodes,links,0,.45,1),firstBridge=queue.findIndex(p=>p.kind==='bridge'&&p.node===null),pos={...queue[firstBridge]};queue.splice(0,firstBridge+1);let landed=false;while(!landed&&queue.length)nav.advance(pos,queue,.04,p=>{landed=true;assert.notEqual(p.node,null);return true});assert.ok(landed);assert.equal(pos.node,1);const rerouted=nav.route(nodes,links,pos.node,pos.angle,7);assert.ok(Math.hypot(rerouted[0].x-pos.x,rerouted[0].z-pos.z)<.3)});
+check('a reroute waits for the next safe island endpoint, including intermediate islands',()=>{
+  const nodes=nav.layout(19),links=nav.connect(nodes);
+  for(const [start,end] of [[0,1],[0,7],[5,18]]){
+    const chain=nav.path(nodes,links,start,end),queue=nav.route(nodes,links,start,.45,end);
+    assert.ok(chain.length>1);
+    const firstBridge=queue.findIndex(p=>p.kind==='bridge'&&p.node===null);
+    assert.ok(firstBridge>=0);
+    const pos={...queue[firstBridge]};queue.splice(0,firstBridge+1);
+    let landed=false,ticks=0;
+    while(!landed&&queue.length&&ticks++<10000)nav.advance(pos,queue,.04,p=>{landed=true;assert.notEqual(p.node,null);return true});
+    assert.ok(landed);assert.equal(pos.node,chain[1]);
+    const rerouted=nav.route(nodes,links,pos.node,pos.angle,7);
+    assert.ok(rerouted.length);assert.ok(Math.hypot(rerouted[0].x-pos.x,rerouted[0].z-pos.z)<.3);
+  }
+});
 check('disconnected or unknown destinations fail safely',()=>{const nodes=nav.layout(2);assert.equal(nav.path(nodes,[],0,1).length,0);assert.equal(nav.route(nodes,[],0,0,1).length,0);assert.equal(nav.route(nodes,nav.connect(nodes),0,0,9).length,0)});
 const life=vm.runInNewContext(routesSource+';CityLife;');
 check('central command is largest with twelve distinct facilities',()=>{const nodes=nav.layout(8,2,[{tileCount:9},{tileCount:7},{tileCount:8},{tileCount:8},{tileCount:7},{tileCount:9},{tileCount:5}]),all=nodes.flatMap(n=>life.plan(n));assert.equal(nodes[0].tileCount,19);assert.equal(life.plan(nodes[0]).length,12);assert.equal(new Set(life.plan(nodes[0]).map(f=>f.type)).size,12);assert.equal(new Set(all.map(f=>f.id)).size,all.length);for(const n of nodes.slice(1)){assert.ok(n.tileCount<19);assert.ok(life.plan(n).length<12);assert.ok(life.plan(n).some(f=>f.type==='pool'));life.plan(n).forEach(f=>assert.ok(life.catalog[f.type].action))}assert.equal(life.plan(nodes.at(-1)).length,4)});
@@ -188,4 +225,3 @@ check('two airplanes and three balloons move above the island skyline',()=>{cons
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 new vm.Script(fs.readFileSync(__dirname+'/apps-script/City.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1]);
 console.log(count+' backend checks passed; frontend syntax passed');
-

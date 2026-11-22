@@ -72,12 +72,164 @@
     }
     @media(max-width:360px){.wrap{padding-left:12px;padding-right:12px}.brand{gap:6px}.brandmark{display:none}.dash-heading h2{font-size:27px}.dash-shortcuts>span{width:100%;margin:0}.patrol-wardrobe{grid-template-columns:1fr}.patrol-record dl{gap:10px}.savebar .primary{padding:10px 12px}.dash-strip{gap:14px}}
 
+    /* ==== HEART 島嶼風主題 2026-11-22：只改外觀，不動邏輯 ==== */
+    :root{--ink:#211d1d;--muted:#78685e;--accent:#db6a41;--accent-dark:#b9532d;--line:#eadccf;--surface:#fffdfa;--bg:#efe5db;--soft:#fdeee6;--amber:#9a7408;--red:#c2412a;--teal:#3e7c8c;--leaf:#5e9a6f;--sun:#fcea8b;--cream:#fff8f4;--radius:22px;--pill:999px;--lift:0 2px 6px rgba(74,42,20,.10),0 14px 34px rgba(74,42,20,.06);--lift-sm:0 2px 6px rgba(74,42,20,.12)}
+    body{background:radial-gradient(circle at 12% -10%,#fff6ee 0,transparent 42%),radial-gradient(circle at 100% 0,#f6e3d4 0,transparent 38%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f0a07f;outline-offset:3px}
+    ::selection{background:var(--sun)}
+    /* 頂部品牌：奶油色招牌卡 */
+    .topbar{background:var(--cream);border:1px solid #fff;border-radius:26px;padding:14px 16px 14px 14px;box-shadow:var(--lift)}
+    .brandmark{background:var(--accent);border-radius:16px;box-shadow:inset 0 -3px 0 #0000001f}
+    .brand small{color:var(--accent);font-weight:800;letter-spacing:.2em}
+    h1{font-weight:900;letter-spacing:.04em}
+    .mode{background:var(--sun);color:var(--ink);font-weight:700}.mode.test{background:var(--soft);color:var(--accent-dark)}
+    .icon-button{border:1px solid #fff;background:#fffdfaf2;border-radius:var(--pill);box-shadow:var(--lift-sm);font-weight:600;color:var(--ink)}
+    .icon-button:hover:not(:disabled){background:#fff;box-shadow:0 3px 10px rgba(74,42,20,.16)}
+    /* 分頁：膠囊切換 */
+    .view-tabs{background:#fffdfae6;border:1px solid #fff;border-radius:var(--pill);padding:6px;box-shadow:var(--lift-sm)}
+    .view-tabs button{border-radius:var(--pill);color:var(--muted);font-weight:700}
+    .view-tabs button:hover:not([aria-pressed=true]){background:var(--soft);color:var(--accent-dark)}
+    .view-tabs button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 3px 8px #211d1d33}
+    .section-label,.dash-heading .section-label{color:var(--accent);font-weight:800;letter-spacing:.16em}
+    .dash-heading h2,.detail h2{font-weight:900;letter-spacing:-.01em}
+    .dash-heading p,.detail-meta,.muted{color:var(--muted)}
+    .field-label .text-button{color:var(--accent);font-weight:700}
+    select,input,textarea{background:#fff;border:1px solid #e6d6c8;border-radius:14px;color:var(--ink)}
+    select:hover:not(:disabled),input:hover:not(:disabled),textarea:hover:not(:disabled){border-color:#e3b9a4}
+    input:disabled,select:disabled,textarea:disabled{background:#f6efe8;color:#a3948a}
+    .month-switch button{border-radius:50%;width:50px;min-height:50px}
+    /* 卡片 */
+    .panel{background:var(--surface);border:1px solid #fff;border-radius:var(--radius);box-shadow:var(--lift)}
+    .dash-kpi{position:relative;overflow:hidden}
+    .dash-kpi .kpi-label{font-weight:700;color:var(--muted)}
+    .dash-kpi:not(.featured):not(.alert)::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--soft)}
+    .dash-kpi.featured{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 26px #db6a4140}
+    .dash-kpi.featured .kpi-label,.dash-kpi.featured .kpi-sub{color:#ffe7dc}
+    .dash-kpi.alert{background:#fff1ea;border-color:#f8d8c9}.dash-kpi.alert .kpi-number{color:var(--red)}
+    .kpi-number{font-weight:800}
+    .progress{background:#efe2d6}.progress span,.dash-strip .progress span,.property-card .progress span{background:linear-gradient(90deg,#f08a5f,var(--accent))}
+    .dash-strip .progress,.property-card .progress{background:#f1e6dc}
+    .dash-strip>div+div{border-left-color:var(--line)}
+    .dash-shortcuts>span{color:var(--muted)}
+    #jump-patrol{background:var(--sun);border-color:var(--sun);font-weight:700}
+    /* 趨勢圖 */
+    .legend i,.trend-bar{background:#e6d8c8}.legend .actual,.trend-bar.actual{background:var(--accent)}
+    .trend-bar{border-radius:6px 6px 0 0}.trend-month[aria-pressed=true]{background:var(--soft);border-radius:12px}.trend-bars{border-bottom-color:var(--line)}
+    .trend-details summary,.dash-method summary{color:var(--accent-dark);font-weight:700}
+    th,td{border-bottom-color:#f0e6dc}
+    /* 優先處理與清單 */
+    .focus-item{background:#fbf6f1;border:1px solid #f2e7dd;border-radius:16px;transition:transform .15s,box-shadow .15s}
+    .focus-item:hover{transform:translateY(-1px);box-shadow:var(--lift-sm)}
+    .focus-item.urgent{background:#fdece4;border-color:#f6d4c4}.focus-item.urgent .focus-count{color:var(--red)}
+    .focus-count{font-style:italic;font-weight:800}
+    .attention-filters button{border-radius:var(--pill);border-color:#efe2d6;background:#fff;color:var(--muted)}
+    .attention-filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+    .attention-item{border-top-color:var(--line)}
+    .attention-item .icon-button,.property-card button,#patrol-open,.patrol-record button{color:var(--accent-dark);font-weight:700}
+    .issue-tag{background:#fff5c7;color:var(--amber);border-radius:var(--pill);padding:4px 9px}.issue-tag.red{background:#fde3d8;color:var(--red)}
+    .property-card{background:#fffaf5;border:1px solid #f2e6da;border-radius:18px;position:relative}
+    .property-card h4{font-weight:800}
+    .property-card h4::before{content:"⬢";color:var(--accent);margin-right:7px;font-size:.9em}
+    .data-warning{background:#fff5c7;color:#7a5b00;border-radius:14px}
+    .dash-method{border-top-color:var(--line)}
+    /* 狀態提示 */
+    .status{background:#f8f1ea;color:var(--muted);border-radius:14px}
+    .status[data-kind=success]{background:#e8f3ea;color:#2f6b45}
+    .status[data-kind=error]{background:#fde8e0;color:var(--red)}
+    .status[data-kind=busy]::before{border-color:#f1d6c8;border-top-color:var(--accent)}
+    .badge{background:#fff3c4;color:#7a5b00;border-radius:var(--pill);font-weight:700}
+    .badge.paid{background:#e4f1e6;color:#2f6b45}
+    /* 收款登錄 */
+    .overview{background:var(--ink);border-radius:26px;box-shadow:0 14px 34px #211d1d33}
+    .overview::after{content:"";position:absolute;right:-50px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#db6a4155,transparent 70%);pointer-events:none}
+    .metric-label,.metric-value .currency,.metric-count small,.submetric{color:#d9c9bc}
+    .metric:not(:first-child){border-left-color:#3d3434}
+    .overview .progress{background:#3d3434}.overview .progress span{background:linear-gradient(90deg,var(--sun),#f3a27e)}
+    .filters{background:#f5ece3;border-radius:var(--pill)}
+    .filter{border-radius:var(--pill);color:var(--muted)}
+    .filter[aria-pressed=true]{background:#fff;color:var(--accent-dark);box-shadow:var(--lift-sm)}
+    .property-button{border-radius:16px;background:#fff}
+    .property-button:hover{background:#fdf6f0}
+    .property-button[aria-pressed=true]{border-color:#f2c3ad;background:var(--soft)}
+    .dot{background:#e0a92b}.dot.paid{background:var(--leaf)}
+    .selector-foot{border-top-color:var(--line)}
+    .amount-wrap input{font-weight:800}
+    .paid-control{background:#fbf6f1;border:1px solid #f0e3d7;border-radius:16px}
+    .paid-control:has(input:checked){background:#e8f3ea;border-color:#c6e0cc}
+    .paid-control input{border-color:#d6c3b4;border-radius:8px}
+    .paid-control input:checked{background:var(--leaf);border-color:var(--leaf)}
+    .savebar{background:var(--surface);border-top-color:var(--line)}
+    .primary{background:var(--ink);border-color:var(--ink);border-radius:var(--pill);font-weight:700;box-shadow:0 4px 12px #211d1d30}
+    .primary:hover:not(:disabled){background:var(--accent);border-color:var(--accent)}
+    .primary:disabled{background:#cdbfb3;border-color:#cdbfb3}
+    .record-nav button{border-radius:var(--pill)}.record-nav button:hover:not(:disabled){background:#fffdfa}
+    .empty svg{color:var(--accent)}
+    footer{color:var(--muted)}
+    .dialog{background:var(--cream);border:1px solid #fff;border-radius:26px;box-shadow:0 24px 80px #211d1d40}
+    .dialog::backdrop{background:#211d1d59;backdrop-filter:blur(4px)}
+    .dialog h2{font-weight:900}
+    /* 夫妻巡島 */
+    .patrol-panel{background:linear-gradient(160deg,#fff8f4 0,#fdeee6 100%);border:1px solid #fff;box-shadow:var(--lift)}
+    .patrol-header h3{font-weight:900}
+    .patrol-header .section-label{color:var(--accent)}
+    .patrol-panel button{border:1px solid #fff;border-radius:var(--pill);background:#fff;box-shadow:var(--lift-sm);color:var(--ink)}
+    .patrol-panel button:hover:not(:disabled){background:var(--cream)}
+    .patrol-auto-controls #patrol-start{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px #db6a4140}
+    .patrol-auto-controls #patrol-start:hover:not(:disabled){background:var(--accent-dark)}
+    .patrol-controls button{border-radius:50%!important}
+    .patrol-route .patrol-stop{background:#fff!important;color:var(--ink)!important;border-radius:var(--pill)!important;box-shadow:var(--lift-sm)}
+    .patrol-route .patrol-stop.current{background:var(--ink)!important;color:#fff!important}
+    .patrol-voice-note{background:#ffffffb8;border-radius:14px;color:var(--muted)}
+    .patrol-bubble{background:#fff;border-radius:18px 18px 18px 6px;box-shadow:var(--lift-sm)}
+    .patrol-bubble:nth-child(2){background:#fffaf3;border-radius:18px 18px 6px 18px}
+    .patrol-bubble strong{color:var(--accent-dark)}
+    .patrol-record{background:#fff;border:1px solid #f2e6da;border-radius:18px}
+    .patrol-record dt{color:var(--muted)}
+    .patrol-note{color:var(--muted)}
+    .wardrobe{background:#ffffffc4;border-radius:18px}
+    .wardrobe summary span{color:var(--muted)}
+    /* 巡島舞台：海、六角島、玩具公仔 */
+    .patrol-stage{height:240px;background:linear-gradient(180deg,#f6efe2 0,#e7eedd 40%,#5d9ea8 40.5%,#4b8f9b 100%);border:1px solid #fff;box-shadow:inset 0 -18px 30px #2d667233}
+    .patrol-stage::before{content:"";position:absolute;inset:auto 0 0;height:60%;background:repeating-linear-gradient(170deg,transparent 0 22px,#ffffff1a 22px 24px);pointer-events:none}
+    .patrol-ground{display:none}
+    .patrol-island-name{top:12px;left:50%;right:auto;transform:translateX(-50%);max-width:calc(100% - 24px);background:#fff;border-radius:var(--pill);padding:6px 14px;font-size:14px;font-weight:800;box-shadow:var(--lift-sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:3}
+    .patrol-island-name:empty{display:none}
+    .patrol-building{left:50%;bottom:14px;transform:translateX(-50%);font-size:0;width:min(300px,86%);z-index:1}
+    .patrol-building svg{width:100%;height:auto;display:block;stroke:none;fill:initial}
+    .patrol-couple{left:calc(50% - 112px);bottom:38px;gap:2px;font-size:0;z-index:2;align-items:flex-end}
+    .chibi{position:relative;display:block;width:58px;height:92px}
+    .chibi svg{width:100%;height:100%;stroke:none;fill:initial;overflow:visible}
+    .chibi-tag{position:absolute;top:-8px;right:-10px;font-size:15px;line-height:1;background:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;box-shadow:var(--lift-sm)}
+    .chibi .ring{fill:none;stroke:var(--accent);stroke-width:2.4}
+    .chibi .skin{fill:#f0c9a7}.chibi .blush{fill:#f2a08b}.chibi .eye{fill:#211d1d}.chibi .hair{fill:#2c2523}.chibi .shoe{fill:#211d1d}
+    .chibi .top{fill:var(--top,#3e7c8c)}.chibi .bottom{fill:var(--bottom,#3f5a8a)}.chibi .trim{fill:var(--trim,#fff)}
+    .chibi .hat,.chibi .tie,.chibi .bow,.chibi .vest{display:none}
+    .chibi[data-outfit=business]{--top:#3f5a8a;--bottom:#2f3a46;--trim:#fff}.chibi[data-outfit=business] .tie{display:inline;fill:var(--accent)}
+    .chibi[data-outfit=casual]{--top:#3e7c8c;--bottom:#3f5a8a;--trim:#3e7c8c}
+    .chibi[data-outfit=builder]{--top:#5f826c;--bottom:#58585f;--trim:#5f826c}.chibi[data-outfit=builder] .vest{display:inline;fill:#f1c232}.chibi[data-outfit=builder] .hat.hard{display:inline;fill:#f1c232}
+    .chibi[data-outfit=detective]{--top:#c9a27c;--bottom:#6b5a4b;--trim:#c9a27c}.chibi[data-outfit=detective] .hat.felt{display:inline;fill:#7a5c45}
+    .chibi[data-outfit=formal]{--top:#211d1d;--bottom:#211d1d;--trim:#fff}.chibi[data-outfit=formal] .bow{display:inline;fill:var(--accent)}
+    .chibi[data-role=landlady][data-outfit=business]{--top:#db6a41;--bottom:#2f3a46}
+    .chibi[data-role=landlady][data-outfit=casual]{--top:#fcea8b;--bottom:#5f9aa6;--trim:#fcea8b}
+    .chibi[data-role=landlady][data-outfit=formal]{--top:#a34e34;--bottom:#a34e34}
+    .chibi[data-role=landlord] .bun{display:none}
+    .patrol-couple.moving .chibi{animation:chibiHop .8s ease-in-out}.patrol-couple.moving .chibi+.chibi{animation-delay:.12s}
+    @keyframes chibiHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+    @media(prefers-reduced-motion:reduce){.patrol-couple.moving .chibi{animation:none}}
+    @media(max-width:760px){
+      .topbar{padding:10px 10px 10px 10px;border-radius:22px}
+      .wrap>.view-tabs,body:has(#city-view:not([hidden])) .wrap>.view-tabs{background:#fff8f4f2;border:1px solid #fff;border-radius:26px 26px 0 0;box-shadow:0 -6px 26px #4a2a141a}
+      .wrap>.view-tabs button{border-radius:20px}
+      .patrol-stage{height:220px}
+      .patrol-couple{left:calc(50% - 88px)}
+    }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 8l8 3v10M2 21h20M7.5 7v1m0 4v1m0 4v1M16 12v1m0 4v1"/></svg></span><div><small>YOUR RENT WORKSPACE</small><h1>每月收租管理</h1></div></div>
+    <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17.5 7.5 20h9l4.5-2.5M3 17.5 7.5 15h9l4.5 2.5"/><path d="M8 15V10.5l4-3.5 4 3.5V15M11 15v-3h2v3"/></svg></span><div><small>RENT ISLAND · 收租島嶼</small><h1>每月收租管理</h1></div></div>
     <div class="top-actions"><span class="mode" id="mode">私人工作台</span><button class="icon-button" id="reload" type="button" aria-label="重新讀取資料" title="重新讀取資料"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 6.1A8 8 0 0 1 19.4 9M4.6 15a8 8 0 0 0 13.3 2.9"/></svg><span class="refresh-label">重新讀取</span></button></div>
   </header>
   <nav class="view-tabs" aria-label="工作台功能">
@@ -109,7 +261,7 @@
         <div class="patrol-voice-note" id="patrol-voice-note" role="status" aria-live="polite">點按後啟用台灣中文語音；實際聲線依裝置支援。無語音時可閱讀文字巡島。</div>
         <div id="patrol-route" class="patrol-route" role="group" aria-label="巡島路線"></div>
         <div class="patrol-layout"><div class="patrol-scene">
-          <div class="patrol-stage" role="img" aria-label="房東與房東太太一起巡視房產島"><span id="patrol-island-name" class="patrol-island-name"></span><div class="patrol-ground"></div><div class="patrol-building">🏠</div><div class="patrol-couple" id="patrol-couple"><span>🧑‍💼</span><span>👩‍💼</span></div></div>
+          <div class="patrol-stage" role="img" aria-label="房東與房東太太一起巡視房產島"><span id="patrol-island-name" class="patrol-island-name"></span><div class="patrol-ground"></div><div class="patrol-building"><svg viewBox="0 0 300 128" aria-hidden="true" focusable="false"><ellipse cx="150" cy="112" rx="146" ry="15" fill="#2d6672" opacity=".35"/><path d="M20 62 85 102V122L20 82z" fill="#e2d1bb"/><path d="M85 102h130v20H85z" fill="#eadcc7"/><path d="M215 102 280 62v20l-65 40z" fill="#d6c3aa"/><path d="M20 62 85 22h130l65 40-65 40H85z" fill="#efe3cf"/><path d="M36 62 91 28h118l55 34-55 34H91z" fill="#a9c48c"/><path d="M60 62h180" stroke="#f4ead9" stroke-width="6" stroke-linecap="round" opacity=".9"/><g><rect x="182" y="40" width="44" height="30" rx="3" fill="#fffdf8"/><path d="M178 42l26-20 26 20z" fill="#db6a41"/><rect x="198" y="54" width="11" height="16" rx="2" fill="#a34e34"/><rect x="187" y="47" width="8" height="7" rx="1.5" fill="#7fb6bf"/><rect x="213" y="47" width="8" height="7" rx="1.5" fill="#7fb6bf"/></g><g><rect x="246" y="48" width="4" height="12" fill="#89705c"/><path d="M248 22l11 19h-22z" fill="#5f826c"/><path d="M248 32l13 21h-26z" fill="#6f9275"/></g><g><rect x="114" y="28" width="4" height="12" fill="#89705c"/><circle cx="116" cy="24" r="10" fill="#86a56c"/><circle cx="121" cy="20" r="6" fill="#a3bf86"/></g><g><rect x="64" y="50" width="3" height="10" fill="#89705c"/><path d="M65.5 32l8 15h-16z" fill="#5f826c"/></g><circle cx="160" cy="78" r="3" fill="#f6c96a"/><circle cx="170" cy="82" r="2.6" fill="#f0a08a"/><circle cx="235" cy="80" r="2.6" fill="#fff"/></svg></div><div class="patrol-couple" id="patrol-couple"><span class="chibi" data-role="landlord" data-outfit="business"><svg viewBox="0 0 50 80" aria-hidden="true" focusable="false"><ellipse class="ring" cx="25" cy="74" rx="19" ry="4.6"/><rect class="bottom" x="17" y="55" width="7" height="15" rx="3"/><rect class="bottom" x="26" y="55" width="7" height="15" rx="3"/><ellipse class="shoe" cx="20.5" cy="70.5" rx="4.6" ry="2.6"/><ellipse class="shoe" cx="29.5" cy="70.5" rx="4.6" ry="2.6"/><ellipse class="top" cx="10.5" cy="48" rx="4" ry="8"/><ellipse class="top" cx="39.5" cy="48" rx="4" ry="8"/><circle class="skin" cx="10.5" cy="56" r="3.2"/><circle class="skin" cx="39.5" cy="56" r="3.2"/><rect class="top" x="13" y="39" width="24" height="21" rx="9"/><path class="trim" d="M21 39h8l-4 6z"/><path class="vest" d="M14.5 43h6v15h-6zM29.5 43h6v15h-6z"/><path class="tie" d="M23.6 43h2.8l1.2 9-2.6 2.4-2.6-2.4z"/><path class="bow" d="M25 41l-5-2.6v5.2zM25 41l5-2.6v5.2z"/><circle class="skin" cx="25" cy="24" r="17"/><path class="hair" d="M8 24.5C8 13 15.6 6.8 25 6.8S42 13 42 24.5c-3.6-4.6-8.2-7-13.4-7.2-2 2.2-5.4 3.4-9.6 3.4-4 0-8.2 1.4-11 3.8z"/><circle class="eye" cx="19" cy="26.5" r="2.1"/><circle class="eye" cx="31" cy="26.5" r="2.1"/><ellipse class="blush" cx="14.6" cy="31.2" rx="3.2" ry="1.9"/><ellipse class="blush" cx="35.4" cy="31.2" rx="3.2" ry="1.9"/><path d="M22.6 31.6q2.4 2.2 4.8 0" fill="none" stroke="#8a4a3a" stroke-width="1.3" stroke-linecap="round"/><path class="hat hard" d="M7.5 19.5C8 10 15.6 4.5 25 4.5S42 10 42.5 19.5zM5 19h40v3.2H5z"/><path class="hat felt" d="M13 15.5c0-6.5 5-10 12-10s12 3.5 12 10zM4.5 15h41c0 2.6-5 4-20.5 4S4.5 17.6 4.5 15z"/></svg><b class="chibi-tag" aria-hidden="true">🧑‍💼</b></span><span class="chibi" data-role="landlady" data-outfit="business"><svg viewBox="0 0 50 80" aria-hidden="true" focusable="false"><ellipse class="ring" cx="25" cy="74" rx="19" ry="4.6"/><rect class="bottom" x="17" y="55" width="7" height="15" rx="3"/><rect class="bottom" x="26" y="55" width="7" height="15" rx="3"/><ellipse class="shoe" cx="20.5" cy="70.5" rx="4.6" ry="2.6"/><ellipse class="shoe" cx="29.5" cy="70.5" rx="4.6" ry="2.6"/><ellipse class="top" cx="10.5" cy="48" rx="4" ry="8"/><ellipse class="top" cx="39.5" cy="48" rx="4" ry="8"/><circle class="skin" cx="10.5" cy="56" r="3.2"/><circle class="skin" cx="39.5" cy="56" r="3.2"/><rect class="top" x="13" y="39" width="24" height="21" rx="9"/><path class="trim" d="M21 39h8l-4 6z"/><path class="vest" d="M14.5 43h6v15h-6zM29.5 43h6v15h-6z"/><path class="tie" d="M23.6 43h2.8l1.2 9-2.6 2.4-2.6-2.4z"/><path class="bow" d="M25 41l-5-2.6v5.2zM25 41l5-2.6v5.2z"/><circle class="hair bun" cx="25" cy="6.5" r="6"/><ellipse class="hair" cx="9" cy="30" rx="4.5" ry="9"/><ellipse class="hair" cx="41" cy="30" rx="4.5" ry="9"/><circle class="skin" cx="25" cy="24" r="17"/><path class="hair" d="M8 24.5C8 13 15.6 6.8 25 6.8S42 13 42 24.5c-3.6-4.6-8.2-7-13.4-7.2-2 2.2-5.4 3.4-9.6 3.4-4 0-8.2 1.4-11 3.8z"/><circle class="eye" cx="19" cy="26.5" r="2.1"/><circle class="eye" cx="31" cy="26.5" r="2.1"/><ellipse class="blush" cx="14.6" cy="31.2" rx="3.2" ry="1.9"/><ellipse class="blush" cx="35.4" cy="31.2" rx="3.2" ry="1.9"/><path d="M22.6 31.6q2.4 2.2 4.8 0" fill="none" stroke="#8a4a3a" stroke-width="1.3" stroke-linecap="round"/><path class="hat hard" d="M7.5 19.5C8 10 15.6 4.5 25 4.5S42 10 42.5 19.5zM5 19h40v3.2H5z"/><path class="hat felt" d="M13 15.5c0-6.5 5-10 12-10s12 3.5 12 10zM4.5 15h41c0 2.6-5 4-20.5 4S4.5 17.6 4.5 15z"/></svg><b class="chibi-tag" aria-hidden="true">👩‍💼</b></span></div></div>
           <details class="wardrobe"><summary>夫妻更衣室 <span>各自選擇喜歡的穿著</span></summary><div class="patrol-wardrobe">
             <label for="landlord-outfit">房東穿著<select id="landlord-outfit"><option value="business">商務房東 🧑‍💼</option><option value="casual">休閒巡島 🧑</option><option value="builder">工程巡檢 👷</option><option value="detective">收租偵探 🕵️</option><option value="formal">正式禮服 🤵</option></select></label>
             <label for="landlady-outfit">房東太太穿著<select id="landlady-outfit"><option value="business">商務房東太太 👩‍💼</option><option value="casual">休閒巡島 👩</option><option value="builder">工程巡檢 👷‍♀️</option><option value="detective">收租偵探 🕵️‍♀️</option><option value="formal">正式禮服 👩‍🎓</option></select></label>
@@ -486,8 +638,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPatrol
 window.addEventListener('pagehide',stopPatrol);
 const patrolOutfits={landlord:{business:'🧑‍💼',casual:'🧑',builder:'👷',detective:'🕵️',formal:'🤵'},landlady:{business:'👩‍💼',casual:'👩',builder:'👷‍♀️',detective:'🕵️‍♀️',formal:'👩‍🎓'}};
 function setPatrolOutfits(){
-  const kids=$('patrol-couple').querySelectorAll('span');
-  ['landlord','landlady'].forEach((role,i)=>{kids[i].textContent=patrolOutfits[role][$(role+'-outfit').value]||patrolOutfits[role].business});
+  const kids=$('patrol-couple').querySelectorAll('.chibi');
+  ['landlord','landlady'].forEach((role,i)=>{const value=$(role+'-outfit').value,key=Object.hasOwn(patrolOutfits[role],value)?value:'business';kids[i].dataset.outfit=key;kids[i].querySelector('.chibi-tag').textContent=patrolOutfits[role][key]});
 }
 ['landlord','landlady'].forEach(role=>{
   const select=$(role+'-outfit');

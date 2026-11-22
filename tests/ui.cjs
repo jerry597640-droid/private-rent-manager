@@ -93,6 +93,9 @@ await check('individual patrol records open the exact month and row',async({$,cl
 });
 await check('outfits are independent and saved without writing Sheets',async({$,change,calls,w})=>{
   change('landlord-outfit','builder');change('landlady-outfit','detective');assert.equal($('patrol-couple').textContent,'👷🕵️‍♀️');
+  const figures=$('patrol-couple').querySelectorAll('.chibi');assert.equal(figures.length,2);
+  assert.equal(figures[0].dataset.outfit,'builder');assert.equal(figures[1].dataset.outfit,'detective');
+  assert.ok(figures[0].querySelector('svg .hat.hard'));assert.ok(figures[1].querySelector('svg .hat.felt'));
   assert.equal(w.localStorage.getItem('rent-patrol-landlord'),'builder');assert.ok(!calls.some(c=>c.method==='saveRent'));
 });
 await check('saved outfit restored on load',async({$})=>assert.equal($('landlord-outfit').value,'casual'),{outfit:'casual'});
